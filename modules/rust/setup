@@ -1,5 +1,27 @@
 #!/usr/bin/env bash
+set -e
+
 # Install rustup via the official installer; PATH is handled by this module's bash/fish
 if [[ ! -x "$HOME/.cargo/bin/rustup" ]]; then
   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path --component rust-analyzer
+fi
+
+export PATH="$HOME/.cargo/bin:$PATH"
+
+if ! command -v sccache >/dev/null 2>&1; then
+  cargo install sccache --locked
+fi
+
+# Cargo prefers the legacy config file when both names exist.
+cargo_config="$HOME/.cargo/config.toml"
+if [[ -e "$HOME/.cargo/config" ]]; then
+  cargo_config="$HOME/.cargo/config"
+fi
+
+if [[ ! -e "$cargo_config" ]]; then
+  mkdir -p "$HOME/.cargo"
+  printf '[build]\nrustc-wrapper = "sccache"\n' > "$cargo_config"
+else
+  echo "Cargo config already exists at $cargo_config; leaving it unchanged."
+  echo 'Ensure its [build] section contains: rustc-wrapper = "sccache"'
 fi
