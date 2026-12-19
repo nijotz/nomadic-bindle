@@ -1,0 +1,5 @@
+if type -q ssh-agent
+    if test -z "$SSH_AUTH_SOCK"; or not test -S "$SSH_AUTH_SOCK"
+        eval (ssh-agent -c) >/dev/null
+    end
+end
