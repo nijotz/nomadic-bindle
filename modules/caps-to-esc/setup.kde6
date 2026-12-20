@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+
+kwriteconfig6 --file kxkbrc --group Layout --key Options caps:escape
