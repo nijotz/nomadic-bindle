@@ -1,0 +1,10 @@
+{
+  "mcp": {
+    "servers": {
+      "sideshow": {
+        "type": "remote",
+        "url": "http://localhost:8228/mcp"
+      }
+    }
+  }
+}

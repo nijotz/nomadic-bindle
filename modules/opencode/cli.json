@@ -1,0 +1,27 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "theme": {
+    "name": "solarized",
+    "mode": "system"
+  },
+  "session": {
+    "sidebar": "hide"
+  },
+  "plugins": [
+    "opencode-vim@latest"
+  ],
+  "prompt": {
+    "paste": "full"
+  },
+  "diffs": {
+    "tree": false
+  },
+  "terminal": {
+    "copy": "manual"
+  },
+  "tabs": {
+    "layout": "vertical",
+    "scope": "cwd",
+    "indicators": "numbers"
+  }
+}
