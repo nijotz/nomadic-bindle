@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Install opencode-bwrap; bubblewrap comes from deps
+
+if [[ ! -x "$HOME/.local/bin/opencode-bwrap" ]]; then
+  if ! curl -fsSL https://raw.githubusercontent.com/cyunrei/opencode-bwrap/master/install-remote.sh | bash; then
+    warn "opencode-bwrap install failed"
+  fi
+fi
