@@ -1,0 +1,10 @@
+[window]
+opacity = 0.98
+blur = true
+
+[keyboard]
+bindings = [
+  # Send shift+enter as a CSI-u sequence so programs can tell it apart from
+  # plain enter. tmux parses this with extended-keys on.
+  { key = "Enter", mods = "Shift", chars = "\u001b[13;2u" },
+]
